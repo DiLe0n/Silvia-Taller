@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba de Accesibilidad WCAG AA/AAA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Enlace de salto para usuarios de teclado/lector de pantalla -->
+  <a href="#contenido-principal" class="saltar-nav">Saltar al contenido principal</a>
+
+  <!-- ============================================================
+       ENCABEZADO / NAVEGACIÓN
+  ============================================================ -->
+  <header role="banner">
+    <div class="header-inner">
+      <a href="#" aria-label="Inicio — Taller de Accesibilidad Web">
+        <span class="logo-texto">AccessLab</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul role="list">
+          <li><a href="#seccion-imagen">Imagen</a></li>
+          <li><a href="#seccion-links">Recursos</a></li>
+          <li><a href="#seccion-formulario">Contacto</a></li>
+          <li>
+            <a href="https://www.w3.org/WAI/WCAG21/quickref/"
+               target="_blank"
+               rel="noopener noreferrer">
+              WCAG 2.1
+              <span class="sr-only">(abre en nueva pestaña)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       CONTENIDO PRINCIPAL
+  ============================================================ -->
+  <main id="contenido-principal">
+
+    <!-- SECCIÓN: Imagen -->
+    <section id="seccion-imagen" aria-labelledby="titulo-imagen">
+      <div class="contenedor">
+        <h1 id="titulo-imagen">Bienvenidos al Taller de Accesibilidad</h1>
+        <p class="subtitulo">
+          Esta página está diseñada para evaluar criterios de accesibilidad
+          bajo los estándares <strong>WCAG 2.1 nivel AA y AAA</strong>.
+        </p>
+
+        <figure>
+          <!-- Imagen decorativa con rol presentacional -->
+          <img
+            src="https://blog.formaciongerencial.com/wp-content/uploads/2022/12/accesibilidad.jpg"
+            alt="Persona usando un lector de pantalla frente a una computadora, con íconos de accesibilidad web flotando alrededor"
+            width="800"
+            height="450"
+            loading="lazy"
+          />
+          <figcaption>
+            La accesibilidad web garantiza que todas las personas puedan
+            interactuar con el contenido digital, independientemente de sus
+            capacidades.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Links / Recursos -->
+    <section id="seccion-links" aria-labelledby="titulo-links">
+      <div class="contenedor">
+        <h2 id="titulo-links">Recursos de Accesibilidad</h2>
+        <p>Explora las siguientes guías y herramientas recomendadas:</p>
+
+        <ul class="lista-links" role="list">
+          <li>
+            <a href="https://www.w3.org/TR/WCAG21/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Especificación oficial WCAG 2.1
+              <span class="sr-only">(abre en nueva pestaña)</span>
+            </a>
+            <p class="link-desc">Guía completa de criterios de conformidad publicada por la W3C.</p>
+          </li>
+          <li>
+            <a href="https://wave.webaim.org/"
+               target="_blank"
+               rel="noopener noreferrer">
+              WAVE — Herramienta de evaluación
+              <span class="sr-only">(abre en nueva pestaña)</span>
+            </a>
+            <p class="link-desc">Evaluador en línea de accesibilidad web desarrollado por WebAIM.</p>
+          </li>
+          <li>
+            <a href="https://www.deque.com/axe/"
+               target="_blank"
+               rel="noopener noreferrer">
+              axe DevTools
+              <span class="sr-only">(abre en nueva pestaña)</span>
+            </a>
+            <p class="link-desc">Extensión de navegador para detectar problemas de accesibilidad automáticamente.</p>
+          </li>
+          <li>
+            <a href="https://webaim.org/resources/contrastchecker/"
+               target="_blank"
+               rel="noopener noreferrer">
+              WebAIM Contrast Checker
+              <span class="sr-only">(abre en nueva pestaña)</span>
+            </a>
+            <p class="link-desc">Verifica la relación de contraste entre colores de texto y fondo.</p>
+          </li>
+          <li>
+            <a href="https://www.nvaccess.org/download/"
+               target="_blank"
+               rel="noopener noreferrer">
+              NVDA — Lector de pantalla gratuito
+              <span class="sr-only">(abre en nueva pestaña)</span>
+            </a>
+            <p class="link-desc">Lector de pantalla de código abierto para Windows.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Formulario -->
+    <section id="seccion-formulario" aria-labelledby="titulo-formulario">
+      <div class="contenedor">
+        <h2 id="titulo-formulario">Formulario de Contacto</h2>
+        <p id="form-instrucciones">
+          Completa los campos requeridos marcados con
+          <abbr title="requerido" aria-label="requerido">*</abbr>.
+          Recibirás una respuesta en un plazo de 48 horas.
+        </p>
+
+        <form
+          action="#"
+          method="post"
+          aria-describedby="form-instrucciones"
+          novalidate
+        >
+
+          <!-- Nombre -->
+          <div class="campo-grupo">
+            <label for="nombre">
+              Nombre completo
+              <span class="requerido" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-describedby="nombre-ayuda"
+              placeholder="Ej. María García"
+            />
+            <span id="nombre-ayuda" class="campo-ayuda">
+              Ingresa tu nombre y apellido.
+            </span>
+          </div>
+
+          <!-- Email -->
+          <div class="campo-grupo">
+            <label for="email">
+              Correo electrónico
+              <span class="requerido" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="email-ayuda"
+              placeholder="ejemplo@correo.com"
+            />
+            <span id="email-ayuda" class="campo-ayuda">
+              Utiliza el formato usuario@dominio.com
+            </span>
+          </div>
+
+          <!-- Teléfono (opcional) -->
+          <div class="campo-grupo">
+            <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              autocomplete="tel"
+              aria-describedby="telefono-ayuda"
+              placeholder="+52 55 1234 5678"
+            />
+            <span id="telefono-ayuda" class="campo-ayuda">
+              Incluye el código de país si aplica.
+            </span>
+          </div>
+
+          <!-- Tema -->
+          <div class="campo-grupo">
+            <label for="tema">
+              Tema de consulta
+              <span class="requerido" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="tema"
+              name="tema"
+              required
+              aria-required="true"
+            >
+              <option value="" disabled selected>— Selecciona un tema —</option>
+              <option value="wcag-aa">Criterios WCAG nivel AA</option>
+              <option value="wcag-aaa">Criterios WCAG nivel AAA</option>
+              <option value="contraste">Contraste de color</option>
+              <option value="teclado">Navegación por teclado</option>
+              <option value="lector">Lectores de pantalla</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <!-- Mensaje -->
+          <div class="campo-grupo">
+            <label for="mensaje">
+              Mensaje
+              <span class="requerido" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="5"
+              required
+              aria-required="true"
+              aria-describedby="mensaje-ayuda"
+              placeholder="Describe tu consulta o comentario..."
+            ></textarea>
+            <span id="mensaje-ayuda" class="campo-ayuda">
+              Mínimo 20 caracteres. Máximo 500.
+            </span>
+          </div>
+
+          <!-- Preferencia de contacto (radio) -->
+          <fieldset>
+            <legend>
+              Preferencia de contacto
+              <span class="requerido" aria-hidden="true">*</span>
+            </legend>
+            <div class="radio-grupo">
+              <input type="radio" id="pref-email" name="preferencia" value="email" required />
+              <label for="pref-email">Correo electrónico</label>
+            </div>
+            <div class="radio-grupo">
+              <input type="radio" id="pref-tel" name="preferencia" value="telefono" />
+              <label for="pref-tel">Teléfono</label>
+            </div>
+            <div class="radio-grupo">
+              <input type="radio" id="pref-cualquiera" name="preferencia" value="cualquiera" />
+              <label for="pref-cualquiera">Cualquiera</label>
+            </div>
+          </fieldset>
+
+          <!-- Checkbox de términos -->
+          <div class="campo-grupo campo-check">
+            <input
+              type="checkbox"
+              id="terminos"
+              name="terminos"
+              required
+              aria-required="true"
+              aria-describedby="terminos-desc"
+            />
+            <label for="terminos">
+              Acepto los
+              <a href="#" aria-describedby="terminos-desc">términos y condiciones</a>
+              <span class="requerido" aria-hidden="true">*</span>
+            </label>
+            <span id="terminos-desc" class="campo-ayuda">
+              Debes aceptar los términos para enviar el formulario.
+            </span>
+          </div>
+
+          <!-- Botones -->
+          <div class="botones-grupo">
+            <button type="submit" class="btn-primario">
+              Enviar mensaje
+            </button>
+            <button type="reset" class="btn-secundario">
+              Limpiar formulario
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       PIE DE PÁGINA
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="contenedor footer-inner">
+      <p>
+        &copy; 2026 AccessLab — Página de prueba de accesibilidad WCAG.
+      </p>
+      <nav aria-label="Navegación del pie de página">
+        <ul role="list">
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Declaración de accesibilidad</a></li>
+          <li><a href="#">Mapa del sitio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
