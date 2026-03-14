@@ -14,13 +14,13 @@
   <!-- ============================================================
        ENCABEZADO / NAVEGACIÓN
   ============================================================ -->
-  <header role="banner">
+  <header>
     <div class="header-inner">
-      <a href="#" aria-label="Inicio — Taller de Accesibilidad Web">
+      <a href="#">
         <span class="logo-texto">AccessLab</span>
       </a>
       <nav aria-label="Navegación principal">
-        <ul role="list">
+        <ul>
           <li><a href="#seccion-imagen">Imagen</a></li>
           <li><a href="#seccion-links">Recursos</a></li>
           <li><a href="#seccion-formulario">Contacto</a></li>
@@ -51,21 +51,19 @@
           bajo los estándares <strong>WCAG 2.1 nivel AA y AAA</strong>.
         </p>
 
-        <figure>
-          <!-- Imagen decorativa con rol presentacional -->
-          <img
-            src="https://blog.formaciongerencial.com/wp-content/uploads/2022/12/accesibilidad.jpg"
-            alt="Persona usando un lector de pantalla frente a una computadora, con íconos de accesibilidad web flotando alrededor"
-            width="800"
-            height="450"
-            loading="lazy"
-          />
-          <figcaption>
-            La accesibilidad web garantiza que todas las personas puedan
-            interactuar con el contenido digital, independientemente de sus
-            capacidades.
-          </figcaption>
-        </figure>
+        <!-- Imagen decorativa: alt vacío para que el lector de pantalla la omita -->
+        <img
+          src="https://blog.formaciongerencial.com/wp-content/uploads/2022/12/accesibilidad.jpg"
+          alt=""
+          width="800"
+          height="450"
+          loading="lazy"
+        />
+        <p>
+          La accesibilidad web garantiza que todas las personas puedan
+          interactuar con el contenido digital, independientemente de sus
+          capacidades.
+        </p>
       </div>
     </section>
 
@@ -75,7 +73,7 @@
         <h2 id="titulo-links">Recursos de Accesibilidad</h2>
         <p>Explora las siguientes guías y herramientas recomendadas:</p>
 
-        <ul class="lista-links" role="list">
+        <ul class="lista-links">
           <li>
             <a href="https://www.w3.org/TR/WCAG21/"
                target="_blank"
@@ -131,7 +129,7 @@
         <h2 id="titulo-formulario">Formulario de Contacto</h2>
         <p id="form-instrucciones">
           Completa los campos requeridos marcados con
-          <abbr title="requerido" aria-label="requerido">*</abbr>.
+          <abbr title="requerido">*</abbr>.
           Recibirás una respuesta en un plazo de 48 horas.
         </p>
 
@@ -274,7 +272,7 @@
             />
             <label for="terminos">
               Acepto los
-              <a href="#" aria-describedby="terminos-desc">términos y condiciones</a>
+              <a href="#">términos y condiciones</a>
               <span class="requerido" aria-hidden="true">*</span>
             </label>
             <span id="terminos-desc" class="campo-ayuda">
@@ -301,13 +299,13 @@
   <!-- ============================================================
        PIE DE PÁGINA
   ============================================================ -->
-  <footer role="contentinfo">
+  <footer>
     <div class="contenedor footer-inner">
       <p>
         &copy; 2026 AccessLab — Página de prueba de accesibilidad WCAG.
       </p>
       <nav aria-label="Navegación del pie de página">
-        <ul role="list">
+        <ul>
           <li><a href="#">Política de privacidad</a></li>
           <li><a href="#">Declaración de accesibilidad</a></li>
           <li><a href="#">Mapa del sitio</a></li>
